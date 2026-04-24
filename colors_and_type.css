@@ -1,0 +1,310 @@
+/* =========================================================
+   AJX PRODUCTIONS — colors_and_type.css
+   Audio • Lighting • Video • AV for NZ events
+   ========================================================= */
+
+/* ---------- Web fonts ----------
+   Display: "VT323" and "Press Start 2P" — match the pixel/CRT
+   vibe of the AJX mark. Use SPARINGLY, only for the mark,
+   section labels, numerics, and eyebrow copy.
+   Body:   "Inter" — clean, neutral, technical. Used for
+   everything non-display. (We keep Inter because it
+   doesn't fight the pixel display face.)
+-------------------------------------------------------------*/
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Brand pixel face — the actual AJX logotype face.
+   "Edit Undo" (BRK) by AEnigma — three cuts provided. */
+@font-face {
+  font-family: "Edit Undo";
+  src: url("fonts/edit-undo.brk.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Edit Undo Line";
+  src: url("fonts/edit-undo.line-brk.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Edit Undo Dot";
+  src: url("fonts/edit-undo.dot-brk.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* =======================================================
+     COLOR — palette
+     Black-first. White is the primary contrast. Purple is
+     the ONLY accent; use it for state, highlight, and
+     framing, never as a background gradient.
+     ======================================================= */
+
+  /* Neutrals */
+  --ajx-black:        #000000;   /* true black — stage black */
+  --ajx-ink:          #0a0a0b;   /* near-black surface */
+  --ajx-panel:        #141417;   /* raised surface */
+  --ajx-panel-2:      #1d1d21;   /* raised +1 */
+  --ajx-hairline:     #2a2a2f;   /* 1px dividers on dark */
+  --ajx-mute:         #6b6b73;   /* muted text on dark */
+  --ajx-soft:         #a8a8b0;   /* secondary text on dark */
+  --ajx-white:        #ffffff;
+
+  /* Accent — purple. One hue, three jobs. */
+  --ajx-purple:       #8a00ff;   /* brand purple (from mark) */
+  --ajx-purple-hi:    #a733ff;   /* hover / highlight */
+  --ajx-purple-lo:    #5c00b3;   /* pressed / deep */
+  --ajx-purple-glow:  rgba(138, 0, 255, 0.45);
+  --ajx-purple-veil:  rgba(138, 0, 255, 0.12);
+
+  /* Semantic — kept utilitarian. Never chromatic. */
+  --ajx-ok:           #22c55e;
+  --ajx-warn:         #f59e0b;
+  --ajx-err:          #ef4444;
+  --ajx-live:         #ff2b5b;   /* "ON AIR" / live indicator */
+
+  /* =======================================================
+     SEMANTIC TOKENS — use these in components, not raw hues.
+     ======================================================= */
+
+  /* Surface */
+  --bg:               var(--ajx-black);
+  --bg-elev-1:        var(--ajx-ink);
+  --bg-elev-2:        var(--ajx-panel);
+  --bg-elev-3:        var(--ajx-panel-2);
+  --bg-inverse:       var(--ajx-white);
+
+  /* Foreground */
+  --fg:               var(--ajx-white);
+  --fg-1:             var(--ajx-white);    /* primary */
+  --fg-2:             var(--ajx-soft);     /* secondary */
+  --fg-3:             var(--ajx-mute);     /* tertiary / meta */
+  --fg-inverse:       var(--ajx-black);
+
+  /* Accent */
+  --accent:           var(--ajx-purple);
+  --accent-hover:     var(--ajx-purple-hi);
+  --accent-press:     var(--ajx-purple-lo);
+  --accent-glow:      var(--ajx-purple-glow);
+  --accent-veil:      var(--ajx-purple-veil);
+
+  /* Lines & focus */
+  --hairline:         var(--ajx-hairline);
+  --hairline-strong:  #3a3a41;
+  --ring:             var(--ajx-purple);
+  --ring-shadow:      0 0 0 2px var(--ajx-black), 0 0 0 4px var(--ajx-purple);
+
+  /* =======================================================
+     TYPOGRAPHY — families
+     ======================================================= */
+  --font-display-pixel: "Edit Undo", "VT323", ui-monospace, monospace;  /* the mark — actual brand face */
+  --font-display-line:  "Edit Undo Line", "Edit Undo", ui-monospace, monospace;
+  --font-display-dot:   "Edit Undo Dot", "Edit Undo", ui-monospace, monospace;
+  --font-display:       "VT323", ui-monospace, "Courier New", monospace;     /* eyebrows / numerics */
+  --font-body:          "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:          "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Weights — body only */
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+
+  /* =======================================================
+     SPACING — 4px base
+     ======================================================= */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* =======================================================
+     RADIUS — tight. The brand leans rectangular / taped /
+     rack-unit. Never pill except for status dots.
+     ======================================================= */
+  --radius-0:  0px;
+  --radius-1:  2px;
+  --radius-2:  4px;
+  --radius-3:  8px;
+  --radius-4:  12px;
+  --radius-pill: 999px;
+
+  /* =======================================================
+     SHADOWS — mostly hard edges. Use glow sparingly for the
+     "lit" state (active buttons, live indicators).
+     ======================================================= */
+  --shadow-0: none;
+  --shadow-1: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 0 1px var(--ajx-purple), 0 0 18px var(--ajx-purple-glow);
+  --shadow-inset-hairline: inset 0 0 0 1px var(--hairline);
+
+  /* =======================================================
+     MOTION — snappy. Think lighting cues, not bouncy UI.
+     ======================================================= */
+  --ease-out:   cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in:    cubic-bezier(0.5, 0, 0.9, 0.3);
+  --ease-crt:   steps(6, end); /* for pixel/CRT effects */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+
+  /* =======================================================
+     TYPE SCALE — display (pixel) stays chunky & rare
+     ======================================================= */
+  --fs-hero:    clamp(56px, 9vw, 128px);
+  --fs-display: clamp(40px, 6vw, 72px);
+  --fs-h1:      clamp(32px, 4vw, 48px);
+  --fs-h2:      28px;
+  --fs-h3:      20px;
+  --fs-h4:      17px;
+  --fs-body:    16px;
+  --fs-small:   14px;
+  --fs-micro:   12px;
+  --fs-eyebrow: 13px;
+
+  --lh-tight:   1.05;
+  --lh-heading: 1.12;
+  --lh-body:    1.55;
+  --lh-loose:   1.7;
+
+  --tracking-pixel:   0.02em;
+  --tracking-eyebrow: 0.22em;  /* ALL CAPS eyebrows */
+  --tracking-body:    0;
+  --tracking-tight:   -0.015em;
+}
+
+/* =========================================================
+   BASE ELEMENT STYLES
+   ========================================================= */
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Display — the pixel mark ----------
+   Use .ajx-mark ONLY for AJX-as-logotype and very rare
+   hero moments. Not for headings. */
+.ajx-mark {
+  font-family: var(--font-display-pixel);
+  letter-spacing: var(--tracking-pixel);
+  line-height: 1;
+  text-transform: uppercase;
+  font-weight: 400;
+  image-rendering: pixelated;
+}
+
+/* ---------- Eyebrows ---------- */
+.ajx-eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Headings — Inter, tight tracking, high weight ---------- */
+h1, .h1 {
+  font-family: var(--font-body);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+  text-wrap: balance;
+}
+h2, .h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-tight);
+}
+h3, .h3 {
+  font-family: var(--font-body);
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  font-weight: var(--fw-semi);
+}
+h4, .h4 {
+  font-family: var(--font-body);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semi);
+}
+
+p, .body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+.small { font-size: var(--fs-small); color: var(--fg-2); }
+.meta  { font-size: var(--fs-micro); color: var(--fg-3); letter-spacing: 0.04em; }
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  color: var(--accent-hover);
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: var(--accent);
+  color: var(--fg-inverse);
+}
+
+/* ---------- Focus ---------- */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-shadow);
+  border-radius: var(--radius-2);
+}
+
+/* ---------- Utility: purple frame (the signature motif) ----------
+   Mirrors the bracket around the AJX mark. Use as a
+   container accent — section labels, featured cards, CTAs. */
+.ajx-frame {
+  position: relative;
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--accent);
+}
+.ajx-frame--inset {
+  box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 0 4px var(--bg);
+  border: none;
+  padding: var(--space-5);
+}
+
+/* ---------- Scanline / CRT overlay (optional, atmospheric) ---------- */
+.ajx-scanlines {
+  position: relative;
+  isolation: isolate;
+}
+.ajx-scanlines::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0 1px,
+    transparent 1px 3px
+  );
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
